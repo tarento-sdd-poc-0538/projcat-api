@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Playbook (projcat-meta)
+    url: https://github.com/tarento-sdd-poc-0538/projcat-meta/blob/develop/playbook/README.md
+  - name: tarento-sdd-poc-0538 Board
+    url: https://github.com/orgs/tarento-sdd-poc-0538/projects/1

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| Status | Draft |
+| Status | Accepted |
 | Initiative | INIT-PROJCAT-001 |
 | Feasibility finding | FF-05 (`FF-*`) |
 | Technical review | `docs/specification/reports/Technical-Review-INIT-PROJCAT-001.md` |
@@ -13,9 +13,10 @@
 | spec_amendment_required | `false` |
 | supersedes | none |
 | superseded_by | none |
-| Decision owner | PE |
-| Approval evidence | Pending |
-| Approved head | Pending |
+| Decision owner | @devendra-tarento (PE) |
+| Approval evidence | https://github.com/tarento-sdd-poc-0538/projcat-api/pull/2 (review PRR_kwDOWVaPZ88AAAABfI-SLQ, APPROVED, 2026-12-17T03:47:12Z, body: "it is ready") |
+| Approved head | 1d2abe823595cdfcefa28cc447709df60b2be9fd |
+| Lint evidence | adr_boundary_lint.py 2/2, PASS, sha256:b00114f054b75edb84464e9a4ce077f53a808a312b33999164e6f55f318bab98 |
 
 ## Product decisions excluded
 
@@ -54,4 +55,4 @@ Once `Status: Accepted`, do not rewrite the accepted body in place. Change the d
 
 ## Acceptance finalization
 
-Pending PE review. On acceptance: set Status, Decision owner, Approval evidence, Approved head, and paste the `Lint evidence` line printed by `adr_boundary_lint.py --strict --print-evidence`.
+Accepted 2026-12-17 on PE approval of head `1d2abe8` (see metadata). Lint evidence generated with `adr_boundary_lint.py --strict --print-evidence` and verifiable with `--verify-lint-evidence`.

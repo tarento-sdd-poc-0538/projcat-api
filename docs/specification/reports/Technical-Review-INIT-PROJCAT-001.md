@@ -15,7 +15,7 @@
 | Date | 2026-12-17 |
 | Branch | `chore/INIT-PROJCAT-001-spec-projcat-api` (spec PR #2, Draft, `spec-pending` — TDD published via Forge) |
 | Initiative segment | `INIT-PROJCAT-001` |
-| Status | Draft |
+| Status | Accepted — PE approval on head `1d2abe8` (review PRR_kwDOWVaPZ88AAAABfI-SLQ, 2026-12-17); ADRs Accepted, conditional on D-1 and S-1 |
 | Review deadline | 2026-12-24 |
 | Deciders | PE: `tarento-sdd-poc-0538/pe-team` — explicit LGTM required, not approval by silence |
 
@@ -109,11 +109,11 @@ Both added operations are inferred from existing REQs (REQ-10, REQ-13, REQ-14, R
 
 | Finding | Classification | ADR file / TDD section | product_constraints | Product exclusions | Recommendation / default | Status | Digest |
 |---------|----------------|------------------------|---------------------|--------------------|--------------------------|--------|--------|
-| FF-01 | ADR_REQUIRED | `docs/specification/adr/adr-001-tier-projection-component.md` | `[REQ-06, REQ-07, REQ-16, REQ-23, REQ-24]` | REQ-06, REQ-23; PM-1 | One projection component; per-tier response types | Draft | `sha256:d3bafc1107fa914e94bc5962252a3c9d3d4fe60b2e9de70c65bddfb6ce3d15e1 93813476dfa84c574ddf57f4c213ee9592ad9ee21af2f7d5e0ca315cedc66103 7e5b54568dc51d454934c181713ae0944559b95feac5b7239a6fbc2ea3c19062 951af110c230bb8af7dd8809831a96a866f959cfb34374a718c0e405ee84b48b ccf4b866767030a5b62daddaad92aa1fd4648964a82f30b718cbeb7115a20505 ` |
-| FF-02 | ADR_REQUIRED | `docs/specification/adr/adr-002-tier-safe-search.md` | `[REQ-15, REQ-16, REQ-23]` | REQ-15, REQ-16, REQ-23 | Postgres per-caller query over per-tier generated search columns | Draft | `sha256:fd54e7de8d12eb90ba64ba6cbf72fc0a479cc8f8c60a22b039ce234f4d3ce7df` |
-| FF-03 | ADR_REQUIRED | `docs/specification/adr/adr-003-directory-integration.md` | `[REQ-07, REQ-08, REQ-33, REQ-34]` | REQ-08, REQ-33, REQ-34 | Live lookup per request, request-scoped memo only, bulk call for aggregate views | Draft | `sha256:f2b0f0c950a62f54c1ffdd9ad0d0c1fee2f3014479f07157c7c5098926f8a324` |
-| FF-04 | ADR_REQUIRED | `docs/specification/adr/adr-004-audit-persistence.md` | `[REQ-37]` | REQ-37 | Audit entry inserted in the business transaction; append-only by database privileges | Draft | `sha256:703f9e93facd6b804da5ef0ffa98f1f26849130519d569ca95e183c5c1a3e157` |
-| FF-05 | ADR_REQUIRED | `docs/specification/adr/adr-005-conflict-marker.md` | `[REQ-36]` | REQ-36 | Integer version per aggregate; `If-Match` / `ETag`; 412 / 428 | Draft | `sha256:ccf4b866767030a5b62daddaad92aa1fd4648964a82f30b718cbeb7115a20505` |
+| FF-01 | ADR_REQUIRED | `docs/specification/adr/adr-001-tier-projection-component.md` | `[REQ-06, REQ-07, REQ-16, REQ-23, REQ-24]` | REQ-06, REQ-23; PM-1 | One projection component; per-tier response types | Accepted | `sha256:0ae950337bab5a7a5df8b623770958e7782abede135071ba4e785e2d88b4d030` |
+| FF-02 | ADR_REQUIRED | `docs/specification/adr/adr-002-tier-safe-search.md` | `[REQ-15, REQ-16, REQ-23]` | REQ-15, REQ-16, REQ-23 | Postgres per-caller query over per-tier generated search columns | Accepted | `sha256:787b311d758afc1b0af01489513fc992463ab2cd1c3b0f4b6fcc8b8c9cfa259c` |
+| FF-03 | ADR_REQUIRED | `docs/specification/adr/adr-003-directory-integration.md` | `[REQ-07, REQ-08, REQ-33, REQ-34]` | REQ-08, REQ-33, REQ-34 | Live lookup per request, request-scoped memo only, bulk call for aggregate views | Accepted | `sha256:96d11fc1c19a5d5b632e07f4bfd61c3230be7845ae3e75c5b0039aeccbbe0cbb` |
+| FF-04 | ADR_REQUIRED | `docs/specification/adr/adr-004-audit-persistence.md` | `[REQ-37]` | REQ-37 | Audit entry inserted in the business transaction; append-only by database privileges | Accepted | `sha256:300e0e7bc668bedd5be0911c9648209c205fb051b58be9a7cd555806cf1a76a7` |
+| FF-05 | ADR_REQUIRED | `docs/specification/adr/adr-005-conflict-marker.md` | `[REQ-36]` | REQ-36 | Integer version per aggregate; `If-Match` / `ETag`; 412 / 428 | Accepted | `sha256:0c2b47e22c9c50ef12b6024c41a913e4108db1934a5f2d48a49130ddf8c86934` |
 | FF-04 (denial path) | TDD_ONLY | §9 row FF-04b | `[REQ-38]` | REQ-38 | Denial entry written in its own transaction after the denial decision; a failed denial write is logged at ERROR and does not change the response (engineering default; revisit trigger: reviewers need denial completeness guarantees) | Resolved | N/A |
 | FF-06 | TDD_ONLY | §3.7, §9 row FF-06 | `[REQ-07, REQ-08]` | none | Verify with platform middleware; consume `user_id` only | Resolved (premise D-1 open) | N/A |
 | FF-07 | TDD_ONLY | §3.6, §12 S-1 | `[REQ-10, REQ-13, REQ-14, REQ-30, REQ-34, REQ-37]` | PM-2 (screen only) | Add employee lookup and audit read; fix coverage-view inputs | Resolved (spec edit S-1 pending) | N/A |
@@ -259,13 +259,13 @@ No artifact other than the new TDD and ADR files was edited by this run.
 |------|--------|
 | All T1–T12 checks | PASS (see check summary; T12 lint run on all ADRs and TDD) |
 | Engineering decisions resolved | 9 resolved, 3 deferred with defaults (FF-08, FF-10, D-1) |
-| Draft ADR files written | 5 files / 5 required |
+| ADR files written and Accepted | 5 files / 5 required |
 | Product-boundary integrity (T12) | PASS |
 | PM questions outstanding | 2 — PM-1, PM-2 (non-blocking, defaults stated) |
 | Domain questions outstanding | 0 |
 | Selected workflow outcome | `pass` — all engineering items resolved or deferred with defaults; no ADR depends on behaviour absent from approved REQs |
-| Ready for PE review | YES |
-| **Ready for /spec-implementation-plan** | **NO — final exact-head PE approval required** |
+| Ready for PE review | YES — completed (approved at `1d2abe8`) |
+| **Ready for /spec-implementation-plan** | **YES for the plan stage — ADRs Accepted; final `spec-lgtm` exact-head approval still follows the plan** |
 
 ---
 
@@ -316,19 +316,20 @@ handoff:
   signals:
     source_freshness: CURRENT
     ready_for_pe_review: true
-    ready_for_plan: false
+    ready_for_plan: true
+    accepted_head: 1d2abe823595cdfcefa28cc447709df60b2be9fd
     adr_required: 5
     draft_adrs:
       - path: docs/specification/adr/adr-001-tier-projection-component.md
-        digest: sha256:d3bafc1107fa914e94bc5962252a3c9d3d4fe60b2e9de70c65bddfb6ce3d15e1 93813476dfa84c574ddf57f4c213ee9592ad9ee21af2f7d5e0ca315cedc66103 7e5b54568dc51d454934c181713ae0944559b95feac5b7239a6fbc2ea3c19062 951af110c230bb8af7dd8809831a96a866f959cfb34374a718c0e405ee84b48b ccf4b866767030a5b62daddaad92aa1fd4648964a82f30b718cbeb7115a20505 
+        digest: sha256:0ae950337bab5a7a5df8b623770958e7782abede135071ba4e785e2d88b4d030
       - path: docs/specification/adr/adr-002-tier-safe-search.md
-        digest: sha256:fd54e7de8d12eb90ba64ba6cbf72fc0a479cc8f8c60a22b039ce234f4d3ce7df
+        digest: sha256:787b311d758afc1b0af01489513fc992463ab2cd1c3b0f4b6fcc8b8c9cfa259c
       - path: docs/specification/adr/adr-003-directory-integration.md
-        digest: sha256:f2b0f0c950a62f54c1ffdd9ad0d0c1fee2f3014479f07157c7c5098926f8a324
+        digest: sha256:96d11fc1c19a5d5b632e07f4bfd61c3230be7845ae3e75c5b0039aeccbbe0cbb
       - path: docs/specification/adr/adr-004-audit-persistence.md
-        digest: sha256:703f9e93facd6b804da5ef0ffa98f1f26849130519d569ca95e183c5c1a3e157
+        digest: sha256:300e0e7bc668bedd5be0911c9648209c205fb051b58be9a7cd555806cf1a76a7
       - path: docs/specification/adr/adr-005-conflict-marker.md
-        digest: sha256:ccf4b866767030a5b62daddaad92aa1fd4648964a82f30b718cbeb7115a20505
+        digest: sha256:0c2b47e22c9c50ef12b6024c41a913e4108db1934a5f2d48a49130ddf8c86934
     pm_open_nonblocking: [PM-1, PM-2]
     deferred_with_default: [FF-08, FF-10, D-1]
     codegraph: unavailable (greenfield, no src/)

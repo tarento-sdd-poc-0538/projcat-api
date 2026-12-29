@@ -1,5 +1,6 @@
-# Placeholder CI — replace with repo-specific lint/test (Python, Next.js, etc.).
-# Job name must stay "ci" when enabling as a required branch-protection check.
+# Required branch-protection check name: "ci" (job name must stay "ci").
+# Runs the same two commands as local development: make check, make test.
+# Live verify scripts under tests/verify need a running stack and are not run here.
 
 name: ci
 
@@ -15,7 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: ci placeholder
-        run: |
-          echo "Replace this workflow with repo-specific checks (ruff, pytest, npm run build, ...)"
-          echo "Job name must remain: ci"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: setup
+        run: make setup
+
+      - name: check
+        run: make check
+
+      - name: formatters made no changes
+        run: git diff --exit-code
+
+      - name: test
+        run: make test

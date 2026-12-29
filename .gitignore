@@ -6,3 +6,14 @@
 !prayog-skills/
 .claude/skills/*
 .cursor/skills/
+
+# python toolchain
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+
+# local test config (copy from tests/config.yaml.example)
+tests/config.yaml

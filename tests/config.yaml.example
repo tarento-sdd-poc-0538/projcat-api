@@ -1,0 +1,10 @@
+# Copy to tests/config.yaml (gitignored) and edit. Read by tests/verify and tests/debug,
+# not by the application (the app reads APP_* environment variables).
+# Environment overrides: PROJCAT_API_BASE_URL, PROJCAT_IDENTITIES_PATH.
+
+api:
+  base_url: http://localhost:8000
+  timeout_seconds: 10
+
+fixtures:
+  identities_path: tests/fixtures/cap-02-access/identities.example.json

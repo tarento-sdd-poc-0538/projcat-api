@@ -1,0 +1,25 @@
+{
+  "probes": [
+    {
+      "name": "no-token",
+      "kind": "anonymous",
+      "expected_status": 401
+    },
+    {
+      "name": "tampered-token",
+      "kind": "tampered",
+      "user_id": "synthetic-user-1",
+      "expected_status": 401
+    }
+  ],
+  "forbidden_body_fields": [
+    "projects",
+    "project_id",
+    "project_name",
+    "client_name",
+    "team",
+    "owner",
+    "items",
+    "data"
+  ]
+}

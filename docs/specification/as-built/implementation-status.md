@@ -4,7 +4,7 @@ Live vs deferred, verification per feature. Update in the same PR as behavior ch
 
 | Capability | Status | Verification |
 |---|---|---|
-| INIT-PROJCAT-001 W0 — scaffold, toolchain, authenticated edge | Built on wave branch; awaiting `wave-accepted` | [Implementation-Status-INIT-PROJCAT-001.md](Implementation-Status-INIT-PROJCAT-001.md) |
+| INIT-PROJCAT-001 W0 — scaffold, toolchain, authenticated edge | Built; human-accepted (`wave-accepted`); awaiting `wave-signoff` merge | [Implementation-Status-INIT-PROJCAT-001.md](Implementation-Status-INIT-PROJCAT-001.md) |
 
 ## Testing harness
 

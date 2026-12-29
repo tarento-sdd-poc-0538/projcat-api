@@ -5,8 +5,9 @@ Spec: [`../product/INIT-PROJCAT-001.md`](../product/INIT-PROJCAT-001.md). Plan:
 
 ## W0 — Scaffold, toolchain and authenticated edge
 
-Status: code complete on the wave branch; **not yet human-accepted** (live verify
-`tests.verify.verify_access` has not been run; acceptance is the `wave-accepted` label).
+Status: code complete and **human-accepted** — `wave-accepted` label on PR #12 tip `89e574d`
+(2026-12-29). Grounded in `Ground-Report-INIT-PROJCAT-001-W0.md`; awaiting `wave-signoff` (merge).
+The live `verify_access` output is not stored in the repo; the label is the recorded acceptance.
 
 ### Live
 
@@ -14,7 +15,7 @@ Status: code complete on the wave branch; **not yet human-accepted** (live verif
 |------------|-----------|-----------|--------------|
 | Toolchain | REQ-08 (scaffold) | Python 3.12, Poetry, black, ruff, pyright strict, import-linter layers, pre-commit, `make setup/check/test` | `make check`, `make test`; CI job `ci` |
 | App skeleton | REQ-08 | `create_app()` composition root, DI (`injector`), loguru logging, standard error envelope, `GET /health` | `tests/unit/test_app_startup.py` |
-| Authenticated edge | REQ-08, CAP-02 | Every route except `/health` requires a valid RS256 bearer token with `exp` and `user_id`; otherwise `401` envelope `UNAUTHORIZED` with no data. Unknown paths are also `401`. API docs/OpenAPI routes are not mounted | `tests/unit/auth/test_auth_middleware.py`; live: `tests/verify/verify_access.py` (not yet run) |
+| Authenticated edge | REQ-08, CAP-02 | Every route except `/health` requires a valid RS256 bearer token with `exp` and `user_id`; otherwise `401` envelope `UNAUTHORIZED` with no data. Unknown paths are also `401`. API docs/OpenAPI routes are not mounted | `tests/unit/auth/test_auth_middleware.py`; live: `tests/verify/verify_access.py` (human-run; accepted via `wave-accepted`) |
 | Postgres session foundation | REQ-37 | `PostgresService` opens the pool at startup (typed `PostgresConnectionError` if unreachable); `get_session_factory()` yields one transactional session a caller can span across business and audit writes (ADR-004) | `tests/unit/infra/test_postgres_service.py` (fake engine; no live Postgres) |
 | Migration scripts | REQ-37 | Alembic env + `create_postgres_migration.sh` (autogenerate) and `run_postgres_migration.sh` (human-owned) | script presence/executable test only; no ORM tables, so no revision exists |
 
@@ -36,7 +37,8 @@ Status: code complete on the wave branch; **not yet human-accepted** (live verif
 | Verifying SSO issues RS256 tokens verifiable with a static key (D-1); real token acquisition in `tests/_helpers/tokens.py` | W1 |
 | Directory/entitlement checks, tier projection, audit tables | W1 |
 | All project, team, ownership, search and freshness behaviour | W2–W7 |
-| Live run of `verify_access` against a running API | human, at `wave-acceptance` |
+| Add the `prayog:covers: CAP-02, REQ-08` marker to `tests/verify/verify_access.py` (GF-01) | W1 |
+| Exited-employee denial and directory fail-closed (REQ-08); audit entries and admin-only read (REQ-37) | W1 |
 
 ## Testing harness
 

@@ -43,9 +43,10 @@ the label is the recorded acceptance.
 
 ## W1 — Identity, entitlement, tier projection and audit foundation
 
-Status: **built locally; not yet accepted.** `make check` and `make test` are green. Live
-verification (`verify_access`) is **human-run at `wave-acceptance`** and has not been run by the
-agent. The migration revision is generated; **applying it is human-owned**.
+Status: **human-accepted** (`wave-accepted` label on PR #13 tip `30810b4`, 2026-12-30); not yet
+merged. Grounded in `Ground-Report-INIT-PROJCAT-001-W1.md`. `make check` and `make test` are
+green. The live `verify_access` output is not stored in the repo; the label is the recorded
+acceptance. The migration revision is generated; **applying it is human-owned**.
 
 ### Live (code present, unit-verified)
 
@@ -104,7 +105,7 @@ stays after teardown (`SMOKE-` subject).
 | Item | Wave |
 |------|------|
 | Real SSO/directory verification (D-1) and real token acquisition | after POC |
-| S-1: name audit read and employee lookup in the CTR-01 entry point (DEP-03); spec-owner/PM confirmation before `wave-signoff` | spec revision |
+| S-1: name audit read and employee lookup in the CTR-01 entry point (DEP-03). **Waived** by the spec owner/PM (comment on PR #13, 2026-12-30); the CTR-01 text amendment is deferred to the spec lane (GF-01) | spec revision |
 | Employee lookup operation (TDD 3.6) | W3+ (first needed by successor/member/custodian naming) |
 | Writes: records, membership, handover, ownership; value lists; search; freshness; coverage | W2–W7 |
 

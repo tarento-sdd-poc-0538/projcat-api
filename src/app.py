@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from injector import Module
 
 from src.api.health_routes import health_router
+from src.api.v1 import api_router
 from src.common.auth.auth_middleware import AuthConfig, AuthMiddleware
 from src.common.correlation_middleware import CorrelationMiddleware
 from src.configs.app_settings import AppSettings
@@ -59,4 +60,5 @@ def create_app(extra_modules: Sequence[Module] = ()) -> FastAPI:
     app.add_middleware(CorrelationMiddleware)
     app.add_exception_handler(BaseAppException, _handle_app_exception)
     app.include_router(health_router)
+    app.include_router(api_router)
     return app

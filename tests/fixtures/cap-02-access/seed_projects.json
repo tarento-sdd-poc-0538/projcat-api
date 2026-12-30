@@ -1,0 +1,51 @@
+{
+  "team_sentinel": "SMOKE-TEAM-SECRET",
+  "commercial_sentinel": "SMOKE-COMMERCIAL-SECRET",
+  "real_client_name": "SMOKE-Realco-Ltd",
+  "team_only_fields": ["client_name", "members", "architecture_summary", "last_edited_by", "last_edited_at"],
+  "commercial_only_fields": ["contract_type", "contract_value_band", "billing_model", "commercial_contact"],
+  "projects": [
+    {
+      "key": "member-project",
+      "id": "5a0e0000-0000-4000-8000-000000000001",
+      "name": "SMOKE-Member-Project",
+      "client_name": "SMOKE-Realco-Ltd",
+      "client_descriptor": "SMOKE generic client",
+      "is_confidential": true,
+      "owner_id": "emp-owner",
+      "industry": "SMOKE-industry",
+      "domains": ["SMOKE-domain"],
+      "tech_stack": ["SMOKE-stack"],
+      "architecture_summary": "SMOKE-TEAM-SECRET architecture",
+      "contract_type": "SMOKE-fixed-price",
+      "contract_value_band": "SMOKE-COMMERCIAL-SECRET band",
+      "billing_model": "SMOKE-milestone",
+      "commercial_contact": "SMOKE-COMMERCIAL-SECRET contact",
+      "members": [{"user_id": "emp-member", "role": "developer"}]
+    },
+    {
+      "key": "other-project",
+      "id": "5a0e0000-0000-4000-8000-000000000002",
+      "name": "SMOKE-Other-Project",
+      "client_name": "SMOKE-Otherco-Ltd",
+      "client_descriptor": null,
+      "is_confidential": false,
+      "owner_id": "emp-owner",
+      "industry": "SMOKE-industry",
+      "domains": ["SMOKE-domain"],
+      "tech_stack": ["SMOKE-stack"],
+      "architecture_summary": "SMOKE-TEAM-SECRET other architecture",
+      "contract_type": "SMOKE-time-and-material",
+      "contract_value_band": "SMOKE-COMMERCIAL-SECRET other band",
+      "billing_model": "SMOKE-monthly",
+      "commercial_contact": "SMOKE-COMMERCIAL-SECRET other contact",
+      "members": []
+    }
+  ],
+  "audited_change": {
+    "actor_id": "emp-admin",
+    "event_type": "commercial_field_change",
+    "project_key": "member-project",
+    "subject": "SMOKE-contract_value_band"
+  }
+}

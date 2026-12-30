@@ -9,3 +9,7 @@ def health() -> str:
 
 def projects() -> str:
     return f"{API_PREFIX}/projects"
+
+
+def audit_entries() -> str:
+    return f"{API_PREFIX}/audit-entries"

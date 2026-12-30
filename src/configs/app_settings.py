@@ -26,6 +26,8 @@ class AppSettings(BaseSettings):
     port: int = 8000
     database_url: str = Field(min_length=1)
     jwt_public_key_path: Path
+    # D-1 stand-in (POC): users with employed / is_admin; replaced by the real directory later.
+    directory_users_path: Path
 
     def __init__(self) -> None:
         # Values are read from the environment only, never passed as arguments.

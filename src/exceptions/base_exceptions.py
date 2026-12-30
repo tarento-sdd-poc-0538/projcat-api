@@ -17,3 +17,13 @@ class BaseAppException(Exception):
 class UnauthorizedError(BaseAppException):
     code = "UNAUTHORIZED"
     status_code = HTTPStatus.UNAUTHORIZED
+
+
+class ForbiddenError(BaseAppException):
+    code = "FORBIDDEN"
+    status_code = HTTPStatus.FORBIDDEN
+
+
+class NotFoundError(BaseAppException):
+    code = "NOT_FOUND"
+    status_code = HTTPStatus.NOT_FOUND

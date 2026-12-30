@@ -4,15 +4,28 @@ from collections.abc import Sequence
 
 from injector import Injector, Module
 
+from src.business_services.audit_read_service import AuditReadService
 from src.business_services.base_business_service import BaseBusinessService
+from src.business_services.entitlement_service import EntitlementService
+from src.business_services.project_read_service import ProjectReadService
+from src.business_services.tier_projection_service import TierProjectionService
 from src.di.modules.business_services_module import BusinessServicesModule
 from src.di.modules.infra_module import InfraModule
 from src.infra_services.base_infra_service import BaseInfraService
+from src.infra_services.directory_client_service import DirectoryClientService
 from src.infra_services.postgres_service import PostgresService
 
 # Keep in sync with InfraModule / BusinessServicesModule. Postgres goes first when added.
-_INFRA_SERVICE_TYPES: tuple[type[BaseInfraService], ...] = (PostgresService,)
-_BUSINESS_SERVICE_TYPES: tuple[type[BaseBusinessService], ...] = ()
+_INFRA_SERVICE_TYPES: tuple[type[BaseInfraService], ...] = (
+    PostgresService,
+    DirectoryClientService,
+)
+_BUSINESS_SERVICE_TYPES: tuple[type[BaseBusinessService], ...] = (
+    EntitlementService,
+    TierProjectionService,
+    ProjectReadService,
+    AuditReadService,
+)
 
 _injector: Injector | None = None
 

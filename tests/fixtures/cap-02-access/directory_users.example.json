@@ -1,0 +1,9 @@
+{
+  "users": [
+    {"user_id": "emp-basic", "display_name": "Basic Employee", "employed": true},
+    {"user_id": "emp-member", "display_name": "Member Employee", "employed": true},
+    {"user_id": "emp-admin", "display_name": "Ops Admin", "employed": true, "is_admin": true},
+    {"user_id": "emp-leader", "display_name": "Leadership User", "employed": true, "is_leadership": true},
+    {"user_id": "emp-exited", "display_name": "Exited Employee", "employed": false}
+  ]
+}

@@ -21,5 +21,11 @@
     "owner",
     "items",
     "data"
-  ]
+  ],
+  "identities": {
+    "basic": "emp-basic",
+    "member": "emp-member",
+    "admin": "emp-admin",
+    "exited": "emp-exited"
+  }
 }

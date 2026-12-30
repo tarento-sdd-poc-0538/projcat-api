@@ -10,3 +10,32 @@ layers =
     (src.business_services)
     (src.database.postgres.repository)
     src.database.postgres.schema
+
+[importlinter:contract:api-no-database]
+name = Routes never import persistence
+type = forbidden
+source_modules =
+    src.api
+forbidden_modules =
+    src.database
+allow_indirect_imports = True
+
+[importlinter:contract:business-no-orm-schema]
+name = Business services never import ORM schema
+type = forbidden
+source_modules =
+    src.business_services
+forbidden_modules =
+    src.database.postgres.schema
+allow_indirect_imports = True
+
+[importlinter:contract:directory-client-confined]
+name = Only the entitlement service talks to the directory client
+type = forbidden
+source_modules =
+    src.business_services
+forbidden_modules =
+    src.infra_services.directory_client_service
+allow_indirect_imports = True
+ignored_imports =
+    src.business_services.entitlement_service -> src.infra_services.directory_client_service

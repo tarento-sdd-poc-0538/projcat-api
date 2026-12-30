@@ -8,3 +8,14 @@ api:
 
 fixtures:
   identities_path: tests/fixtures/cap-02-access/identities.example.json
+  seed_pack_path: tests/fixtures/cap-02-access/seed_projects.json
+
+# D-1 stand-in (POC decision): tokens are signed locally with this RS256 private key. The API
+# verifies them with the matching public key (APP_JWT_PUBLIC_KEY_PATH). Needed from W1 onward.
+auth:
+  signing_key_path: ~/.projcat-poc/signing_private.pem
+
+# Direct database access used only to seed and tear down SMOKE- rows (no write API exists in W1).
+# Use the same database the API under test uses (APP_DATABASE_URL).
+seed:
+  database_url: postgresql+asyncpg://user:pass@localhost/projcat

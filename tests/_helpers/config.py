@@ -19,11 +19,26 @@ class ApiConfig(BaseModel):
 
 class FixturesConfig(BaseModel):
     identities_path: Path
+    seed_pack_path: Path | None = None
+
+
+class AuthConfig(BaseModel):
+    """POC stand-in for SSO token acquisition (D-1): a local RS256 private key."""
+
+    signing_key_path: Path  # "~" is expanded by the token helper
+
+
+class SeedConfig(BaseModel):
+    """Direct database access for seeding `SMOKE-` rows (same database the API under test uses)."""
+
+    database_url: str
 
 
 class VerifyConfig(BaseModel):
     api: ApiConfig
     fixtures: FixturesConfig
+    auth: AuthConfig | None = None
+    seed: SeedConfig | None = None
 
 
 def load_config() -> VerifyConfig:

@@ -1,5 +1,6 @@
 """Shared pytest fixtures: test verification key pair and required settings env."""
 
+import json
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +30,25 @@ class FakePostgresService(PostgresService):
 class FakeDatabaseModule(Module):
     def configure(self, binder: Binder) -> None:
         binder.bind(PostgresService, to=FakePostgresService)
+
+
+DIRECTORY_USERS_JSON = json.dumps(
+    {
+        "users": [
+            {"user_id": "emp-basic", "display_name": "Basic", "employed": True},
+            {"user_id": "emp-member", "display_name": "Member", "employed": True},
+            {"user_id": "emp-admin", "display_name": "Admin", "employed": True, "is_admin": True},
+            {"user_id": "emp-exited", "display_name": "Exited", "employed": False},
+            {"user_id": "emp-owner", "display_name": "Owner", "employed": True},
+            {
+                "user_id": "emp-leader",
+                "display_name": "Lead",
+                "employed": True,
+                "is_leadership": True,
+            },
+        ]
+    }
+)
 
 
 def build_app() -> FastAPI:
@@ -76,6 +96,9 @@ def app_env(
     monkeypatch.setenv("APP_ENVIRONMENT", "test")
     monkeypatch.setenv("APP_DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
     monkeypatch.setenv("APP_JWT_PUBLIC_KEY_PATH", str(key_path))
+    users_path = tmp_path / "directory_users.json"
+    users_path.write_text(DIRECTORY_USERS_JSON)
+    monkeypatch.setenv("APP_DIRECTORY_USERS_PATH", str(users_path))
     AppSettings.reset_instance()
     reset_container()
     yield key_path

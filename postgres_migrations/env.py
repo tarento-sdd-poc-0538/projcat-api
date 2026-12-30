@@ -9,9 +9,14 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from src.configs.app_settings import AppSettings
-from src.database.postgres.schema.base import postgres_metadata
 
-# Register ORM schema modules below (none yet in W0).
+# Register ORM schema modules below (importing them registers tables on postgres_metadata).
+from src.database.postgres.schema import (  # noqa: E402, F401
+    audit_schema,
+    membership_schema,
+    project_schema,
+)
+from src.database.postgres.schema.base import postgres_metadata
 
 load_dotenv()
 config = context.config
